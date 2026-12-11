@@ -1,0 +1,7 @@
+# The public app repository's own file (make app-repo puts it at the root).
+# With it, Home Assistant can add that repository: Settings, Apps, Install
+# app, the menu, Repositories.
+# https://contributors.home-assistant.io/apps/guides/repository/
+name: mote
+url: https://github.com/jtrotsky/mote-app
+maintainer: jtrotsky
