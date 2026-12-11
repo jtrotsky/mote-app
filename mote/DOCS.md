@@ -53,6 +53,83 @@ Home Assistant, mote makes a record for them.
   Two people with the same name are two people. Renaming someone in Home
   Assistant keeps their settings.
 
+## Preparing your Home Assistant
+
+mote reflects your Home Assistant setup directly rather than asking you to
+rebuild your home inside another app. A few minutes of tidying in Home
+Assistant makes mote feel right straight away:
+
+1. **Assign devices to areas (rooms).**
+   - mote builds its rooms from Home Assistant's **Areas** (**Settings →
+     Areas, labels & zones**).
+   - Every light, switch, thermostat, blind, speaker, lock, camera, vacuum or
+     sensor you want in mote must be assigned to an area (either on the device
+     or on the entity itself).
+   - Devices with no area are left off Home and listed under **Settings → This
+     home → No room** so you can spot what still needs a room in Home
+     Assistant.
+   - **Room order:** mote follows the order of your areas in Home Assistant
+     (**Settings → Areas, labels & zones**). Reorder them there and mote
+     matches.
+2. **Understand the dashboard rule.**
+   - If you have **not** customised your default Home Assistant Overview
+     dashboard (and do not have a single custom non-admin dashboard), mote
+     shows **every** supported device in your areas.
+   - If you **have** customised your default Home Assistant dashboard (or have
+     one custom non-admin dashboard), mote mirrors what you chose to put on it:
+     devices not on that dashboard are left off Home (except robot vacuums and
+     safety/door/leak sensors), and switches on read-only cards (such as Entity
+     or Glance cards without a toggle tap action) appear in the room's status
+     bar instead of as controls.
+   - You can override this for any device inside mote: open **Settings → This
+     home → Not on your Home Assistant dashboard** and tap **Show**, or open
+     **Edit room** at the bottom of a room.
+3. **Name entities cleanly and hide clutter.**
+   - Give entities short, natural names in Home Assistant (for example, *Desk
+     lamp* instead of *Bedroom zigbee plug 2*). mote picks icons from device
+     classes and common English names, and groups automations by keywords in
+     their names.
+   - To keep an entity out of mote (and stop alerts from it), turn **Visible**
+     off on that entity in Home Assistant (**Settings → Devices & services →
+     Entities**).
+4. **Tidy devices inside mote.**
+   - Press and hold any tile on Home — or tap **Edit room** at the bottom of a
+     room — to choose how it appears:
+     - **Controls (Large or Small)** — interactive tile or slider on Home.
+     - **Status bar** — read-only state in the room's strip (great for smart
+       plugs on washing machines or fridges that you never want switched off by
+       accident).
+     - **Routines** — whole-home presets (such as *Holiday mode* or *Guest
+       mode*), moved to the top of the **Routines** screen instead of a room.
+     - **Hidden** — kept off Home without changing Home Assistant.
+5. **See Home Assistant changes straight away.**
+   - mote re-reads Home Assistant's areas, devices and dashboard automatically
+     every 10 minutes. Whenever you assign areas, rename devices or change your
+     dashboard in Home Assistant, open **Settings → This home → Refresh from
+     Home Assistant** to pull the changes immediately.
+
+### Optional features that work with your Home Assistant setup
+
+- **Floor plan:** optional — Home works cleanly without one. With a Roborock
+  vacuum, map its rooms to areas in Home Assistant and tap **Settings → This
+  home → Make from vacuum map** (see below). Other floor plan pictures go in
+  the app's config folder alongside `mote.overlay.json`.
+- **Phone notifications:** link your Home Assistant user to a **Person** with
+  your phone tracker (**Settings → People**), then switch on **On your phone**
+  in mote (**Settings → Notifications**).
+- **Automatic room following:** if you run **Bermuda** (Bluetooth room
+  presence) and attach its phone tracker to your Person in Home Assistant, mote
+  opens on the room you are in and follows you quietly as you move.
+- **Calendars:** add your calendars in Home Assistant (Google, CalDAV or
+  Local), then choose which are yours on mote's **Profile** screen.
+- **Energy:** configure Home Assistant's **Energy** dashboard and assign power
+  or energy sensors to rooms so mote's **Energy** screen and room wattage strip
+  populate automatically.
+- **Room backgrounds, pins and adaptations:** advanced per-home tweaks (room
+  background fields, device pins on a floor plan, away/holiday switch, cold
+  night / hot day weather adaptations) live in `mote.overlay.json` inside the
+  app's config folder (see **Files** below).
+
 ## What shows up
 
 mote shows the devices in each of Home Assistant's areas: lights,
@@ -177,10 +254,18 @@ usually through its relay and Apple's or Google's push service.
 ## A floor plan from the vacuum's map
 
 With a Roborock in Home Assistant and no floor plan yet, an owner can open
-Settings, This home and choose **Make from vacuum map**. For the rooms to be
-tied to yours, first open the vacuum in Home Assistant, its settings, and
-**Map vacuum segments to areas**. You can make the plan again after changing
-that. Other makes of vacuum give the shapes with no names.
+**Settings → This home** and choose **Make from vacuum map**. For the rooms to
+be tied to yours, first open the vacuum in Home Assistant, its settings, and
+**Map vacuum segments to areas**, then tap **Refresh from Home Assistant** in
+mote and make the plan (you can make it again after changing segment mappings).
+Other supported vacuum integrations (`dreame_vacuum`, `xiaomi_miio`, `ecovacs`,
+`valetudo`) produce the room shapes without automatic names; match each outline
+to its Home Assistant area in `mote.overlay.json` and restart the app.
+
+A floor plan is optional — Home works cleanly without one. To bring your own
+floor plan picture (`.svg`, `.png`, `.jpg` or `.webp`), place it beside
+`mote.overlay.json` in the app's config folder (see **Files** below) and
+restart the app.
 
 ## Guest Wi-Fi check-in
 
@@ -194,13 +279,17 @@ or Home Assistant's machine is down, a new guest cannot get online this way.
    from the console's `/proxy/network/integration/v1/sites`) and
    `unifi_api_key`. `unifi_cert_sha256` pins the console's certificate.
 3. Under **Network**, give `7781/tcp` the host port **80**: UniFi sends
-   phones there and cannot be told another. No other app may be using it.
+   phones there and cannot be told another. Neither Home Assistant nor
+   another app may be using it (Home Assistant 2026.12 and later listen on
+   port 80 by default under the Supervisor; move Home Assistant's HTTP port
+   back to 8123 first if port 80 is in use).
 4. Restart. The log says `guest wifi check-in on http://0.0.0.0:7781`.
 5. In UniFi, let the guest network reach Home Assistant's address on TCP
    port 80 **and nothing else of it**, before and after sign-in.
 6. Last, set the guest portal to an external portal server at that address,
-   and try it with a phone. Check that port 8123 does **not** open from the
-   guest network.
+   and try it with a phone. Check that Home Assistant itself (port 8123, or
+   port 80 if Home Assistant ever falls back to it) does **not** open from
+   the guest network.
 
 ## What to know
 

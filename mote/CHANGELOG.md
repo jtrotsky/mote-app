@@ -1,3 +1,9 @@
+## 0.1.49
+- **Snappier room following**: lowers the live room-switch dwell from 3s to 2s
+  and only applies anti-ping-pong damping (12s) after 3+ flips between the same
+  two rooms within a minute, so walking into a room and back stays quick in both
+  directions.
+
 ## 0.1.48
 - **Calmer room following**: opening mote still lands straight on the room you
   are in, while live room-following now waits 3 seconds for a new room to settle,
@@ -52,12 +58,4 @@
 - **A heat pump's tile opens its controls** and no longer switches it on.
   Choose the temperature and mode, then press Turn on.
 - Turn on and Turn off close the controls.
-
-## 0.1.41
-- **Small tiles keep their name** and lie flat, as high as a slider. Bright
-  is on, dark is off.
-- **Presets look like tiles** and say Active or Not active, so they are not
-  mistaken for routines that are allowed to run.
-- Routines that are switched off are easier to read.
-- Edit room says Status bar where it said Status.
 
