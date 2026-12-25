@@ -4,7 +4,7 @@
 name: mote
 # Keep in step with internal/buildinfo: `make addon-bundle` fails if they
 # differ, and the published image is tagged with it (docs/app-release.md).
-version: "0.1.52"
+version: "0.1.53"
 image: ghcr.io/jtrotsky/mote-app
 slug: mote
 description: A smart-home app over Home Assistant

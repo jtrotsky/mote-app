@@ -1,3 +1,10 @@
+## 0.1.53
+- **Updated passkey library**: existing passkeys keep working. If you set
+  `origin`, it must be a domain name: with an IP address such as
+  `https://192.168.1.5` mote no longer starts. Passkeys never worked on one.
+  Clear `origin` to use mote inside Home Assistant only.
+- **Other updates**: newer versions of the libraries mote is built with.
+
 ## 0.1.52
 - **Clean shutdown in Home Assistant**: the AppArmor profile now lets mote close
   properly when it is stopped, restarted or updated, and start without warnings
@@ -70,15 +77,4 @@
 - **Faster room switching**: your room is now pushed live over the Home
   Assistant sidebar stream as soon as Home Assistant updates it, instead of
   polling every few seconds.
-
-## 0.1.45
-- **mote follows you between rooms** while Home stays open, switching as your
-  phone's Bluetooth moves to a new room without overriding a room you tapped
-  yourself.
-- **Presence is combined under the room's heading**: the footprints icon shows
-  whenever either your phone's Bluetooth or the room's own presence sensor
-  senses someone there, replacing the old presence item in the status strip.
-- **Only your phone's Bluetooth** steers which room your device shows; another
-  person triggering a room's presence sensor no longer pulls your device to
-  that room.
 
