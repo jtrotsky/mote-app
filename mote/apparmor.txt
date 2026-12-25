@@ -1,0 +1,98 @@
+#include <tunables/global>
+
+profile mote flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # Capabilities used briefly by addon/run.sh before dropping to user mote (7780).
+  capability setgid,
+  capability setuid,
+  capability chown,
+  capability fowner,
+  capability dac_override,
+  capability dac_read_search,
+  # tini, as root, passes the stop signal on to moted, which is another user:
+  # without this moted is killed outright and never shuts down cleanly.
+  capability kill,
+  signal (receive),
+  signal (send) set=(kill,term,int,hup,cont,urg),
+
+  # Networking for Home Assistant Supervisor proxy, ingress, passkey listener,
+  # guest Wi-Fi portal, push services, UniFi console and optional Anthropic API.
+  network inet stream,
+  network inet dgram,
+  network inet6 stream,
+  network inet6 dgram,
+  network netlink raw,
+  network unix stream,
+  network unix dgram,
+
+  # Shared libraries for Alpine/musl (used by busybox in addon/run.sh).
+  /lib/** mr,
+  /usr/lib/** mr,
+
+  # App binaries and minimal Alpine/busybox utilities run by addon/run.sh.
+  / r,
+  /usr/local/bin/ r,
+  /usr/local/bin/mote-app rix,
+  /usr/local/bin/moted rix,
+  /bin/** rix,
+  /sbin/** rix,
+  /usr/bin/** rix,
+  /usr/sbin/** rix,
+
+  # Built web client assets (read-only).
+  /usr/local/share/mote/ r,
+  /usr/local/share/mote/** r,
+
+  # App data, app config (overlay & floor plan), and in-memory tmpfs runtime files.
+  /data/ rw,
+  /data/** rwk,
+  /config/ rw,
+  /config/** rwk,
+  /tmp/ rw,
+  /tmp/** rwk,
+
+  # System files read by Alpine/musl/Go runtime and updated once by adduser/addgroup.
+  /etc/passwd rwk,
+  /etc/passwd+ rwk,
+  /etc/passwd- rwkl,
+  /etc/group rwk,
+  /etc/group+ rwk,
+  /etc/group- rwkl,
+  /etc/shadow rwk,
+  /etc/shadow+ rwk,
+  /etc/shadow- rwkl,
+  /etc/gshadow rwk,
+  /etc/gshadow+ rwk,
+  /etc/gshadow- rwkl,
+  /etc/.pwd.lock rwk,
+  /etc/nsswitch.conf r,
+  /etc/resolv.conf r,
+  /etc/hosts r,
+  /etc/services r,
+  /etc/protocols r,
+  /etc/gai.conf r,
+  /etc/localtime r,
+  /etc/shells r,
+  /etc/login.defs r,
+  /etc/ssl/ r,
+  /etc/ssl/** r,
+  /etc/ca-certificates/** r,
+  /usr/share/ca-certificates/** r,
+  /usr/share/zoneinfo/** r,
+
+  # Kernel/runtime info read by Go (CPU count, cgroup limits, memory, sockets).
+  /proc/sys/net/** r,
+  /proc/sys/kernel/** r,
+  /proc/sys/vm/** r,
+  /proc/cpuinfo r,
+  /proc/stat r,
+  /proc/@{pid}/** r,
+  /sys/fs/cgroup/** r,
+  /sys/devices/system/cpu/** r,
+  /sys/kernel/mm/transparent_hugepage/** r,
+  /dev/null rw,
+  /dev/tty rw,
+  /dev/urandom r,
+  /dev/random r,
+}

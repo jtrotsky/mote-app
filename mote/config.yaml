@@ -4,7 +4,7 @@
 name: mote
 # Keep in step with internal/buildinfo: `make addon-bundle` fails if they
 # differ, and the published image is tagged with it (docs/app-release.md).
-version: "0.1.49"
+version: "0.1.52"
 image: ghcr.io/jtrotsky/mote-app
 slug: mote
 description: A smart-home app over Home Assistant
@@ -55,10 +55,11 @@ map:
 # "?" below and no entry here.
 options: {}
 schema:
-  origin: "match(^https://[A-Za-z0-9.-]+(:[0-9]+)?$)?"
+  origin: "match(^https://[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(:[0-9]{1,5})?$)?"
   anthropic_api_key: "password?"
-  anthropic_model: "str?"
-  unifi_url: "match(^https://[^/]+/?$)?"
-  unifi_site: "match(^[0-9a-fA-F-]+$)?"
+  anthropic_model: "match(^[A-Za-z0-9._:-]+$)?"
+  unifi_url: "match(^https://[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(:[0-9]{1,5})?/?$)?"
+  unifi_site: "match(^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)?"
   unifi_api_key: "password?"
-  unifi_cert_sha256: "match(^[0-9a-fA-F:]{64,95}$)?"
+  unifi_cert_sha256: "match(^([0-9a-fA-F]{64}|([0-9a-fA-F]{2}:){31}[0-9a-fA-F]{2})$)?"
+  guest_host: "match(^[A-Za-z0-9.-]+(,[ ]*[A-Za-z0-9.-]+)*$)?"

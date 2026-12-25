@@ -172,7 +172,7 @@ All are optional. Leave a field empty to switch it off.
 | `origin` | The https address people use to reach mote on port 7780, such as `https://mote.example.com`. Set, mote also answers there, with passkeys. |
 | `anthropic_api_key` | An Anthropic API key. With it the assistant behind the composer is on, and can switch lights, plugs, speakers and thermostats when asked. What you type to it, with today's date and the names of the devices, rooms, routines or card it is about, is sent to Anthropic. For some questions so is what devices are doing and when they came on in the last week. Without it nothing is sent. |
 | `anthropic_model` | The model to ask. Left out, mote uses its default. |
-| `unifi_url`, `unifi_site`, `unifi_api_key`, `unifi_cert_sha256` | Guest Wi-Fi check-in: see below. |
+| `unifi_url`, `unifi_site`, `unifi_api_key`, `unifi_cert_sha256`, `guest_host` | Guest Wi-Fi check-in: see below. `guest_host` is an optional local DNS name (such as `home.guest`) pointing at Home Assistant on your guest Wi-Fi so guests can reopen mote in Safari without typing an IP address. |
 
 The key is kept with the app's other options by Home Assistant, where anyone
 who administers Home Assistant can read it. mote holds it in memory and does
@@ -278,6 +278,9 @@ or Home Assistant's machine is down, a new guest cannot get online this way.
    `unifi_url` (such as `https://192.168.1.1`), `unifi_site` (the site's ID,
    from the console's `/proxy/network/integration/v1/sites`) and
    `unifi_api_key`. `unifi_cert_sha256` pins the console's certificate.
+   Optionally set `guest_host` (such as `home.guest`) if you create a local DNS
+   record in UniFi pointing to Home Assistant's IP so guests have an easy name
+   to reopen in their browser.
 3. Under **Network**, give `7781/tcp` the host port **80**: UniFi sends
    phones there and cannot be told another. Neither Home Assistant nor
    another app may be using it (Home Assistant 2026.12 and later listen on

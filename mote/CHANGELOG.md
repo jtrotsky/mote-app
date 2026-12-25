@@ -1,3 +1,39 @@
+## 0.1.52
+- **Clean shutdown in Home Assistant**: the AppArmor profile now lets mote close
+  properly when it is stopped, restarted or updated, and start without warnings
+  about backup copies in its log.
+
+## 0.1.51
+- **Around the home house guide**: owners can add practical tips (towels,
+  coffee, heating, front door) under Visits → Guest defaults; checked-in guests
+  see them as native glass cards beneath their room controls.
+- **Native guest check-out & Visits consistency**: reframes the guest footer as
+  *Heading off? Check out* using mote's standard fact rows and glass button with
+  two-step confirmation, hides pre-arrival photo upload on Guest Wi-Fi walk-ins,
+  and aligns Guest defaults and stay extension with the rest of Visits.
+- **Security hardening**: signing out clears everything mote was showing,
+  removing a person cancels their unused invites, and members need the owner's
+  permission to switch seasonal routines. Guest Wi-Fi check-ins, sign-in tries
+  and open connections are limited. History no longer names messages meant for
+  one person.
+- **Routines from a card**: *Set up a routine* now fills in the words for you to
+  check and send, instead of sending them itself.
+- **Stricter app options**: `unifi_site`, `unifi_url`, `unifi_cert_sha256` and
+  `origin` must be complete and well formed. If mote does not start after the
+  update, check these on the Configuration tab.
+
+## 0.1.50
+- **Guest Wi-Fi overhaul**: clearer room controls with a single brightness slider
+  per light (white and colour tucked behind the menu), a clean heading when one
+  room is shared, a gentle power hint if a guest adjusts an off thermostat, safe
+  two-step Guest Wi-Fi disconnect, and iOS captive-portal header spacing fixes.
+- **Guest defaults and stay extension**: owners can set default Guest Wi-Fi
+  devices and a welcome note from Visits, extend active visits by `+1 day` or
+  `+3 days` (updating UniFi access automatically), and configure an optional
+  `guest_host` local DNS name so guests can reopen controls without typing an IP.
+- **AppArmor security profile**: adds a custom Home Assistant AppArmor profile
+  for the maximum 8/8 security rating.
+
 ## 0.1.49
 - **Snappier room following**: lowers the live room-switch dwell from 3s to 2s
   and only applies anti-ping-pong damping (12s) after 3+ flips between the same
@@ -45,17 +81,4 @@
 - **Only your phone's Bluetooth** steers which room your device shows; another
   person triggering a room's presence sensor no longer pulls your device to
   that room.
-
-## 0.1.44
-- **A quiet footprints icon** sits beside the room's heading when Home knows
-  you are in that room.
-
-## 0.1.43
-- **mote opens on the room you are in**, when Home Assistant can tell from
-  your phone's Bluetooth (Bermuda). Only you are told your room.
-
-## 0.1.42
-- **A heat pump's tile opens its controls** and no longer switches it on.
-  Choose the temperature and mode, then press Turn on.
-- Turn on and Turn off close the controls.
 

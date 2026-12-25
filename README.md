@@ -1,7 +1,7 @@
 # :mote
 
 A smart-home app over Home Assistant: rooms, devices, routines, energy and
-notices from the Home Assistant it is installed on, designed for phones.
+notices from your Home Assistant, designed for phones.
 
 ## Install in Home Assistant
 
@@ -16,27 +16,25 @@ Or add it manually:
 4. Switch on **Show in sidebar** (so household members can open it) and
    **Auto update**.
 
-There is nothing to configure to get started: no token, no time zone and no
-extra login.
+Read [`mote/DOCS.md`](mote/DOCS.md) (also shown on the app's **Documentation**
+tab in Home Assistant) for full details on preparing Home Assistant, floor
+plans, phone notifications, Bluetooth room following, member permissions, and
+setting an external `origin` for passkeys and guest links.
 
 ## Getting your Home Assistant ready
 
-mote reads your home directly from Home Assistant rather than making you build
-a second setup:
+mote reads your home directly from Home Assistant:
 
-- **Assign devices to rooms (areas).** Only devices in a Home Assistant area
-  appear on Home. Reorder areas in Home Assistant to set room order in mote.
-- **Keep your dashboard in mind.** If you use a customised Home Assistant
+- **Assign devices to rooms (areas).** Only devices assigned to a Home
+  Assistant area appear on Home. Reorder areas in Home Assistant (**Settings →
+  Areas, labels & zones**) to set room order in mote.
+- **Keep the dashboard rule in mind.** If you use a customised Home Assistant
   dashboard, mote mirrors the devices on it; otherwise it shows every device in
-  a room. You can always bring hidden or off-dashboard devices back in mote
-  (**Edit room** or **Settings → This home**).
-- **Tidy per device.** Press and hold any tile in mote (or tap **Edit room** at
+  a room. You can override any device in mote (**Settings → This home** or
+  **Edit room**).
+- **Tidy per device.** Press and hold any tile on Home (or tap **Edit room** at
   the bottom of a room) to switch it between Controls (Large or Small), Status
   bar, Routines (whole-home presets) or Hidden.
 - **Refresh anytime.** After assigning areas or renaming devices in Home
   Assistant, open **Settings → This home → Refresh from Home Assistant** to see
   changes straight away.
-
-Read the **Documentation** tab (`mote/DOCS.md`) for full setup tips — including
-floor plans, phone notifications, Bluetooth room following, member permissions
-and setting up an external address (`origin`) for passkeys and guest links.
